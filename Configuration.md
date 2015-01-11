@@ -39,6 +39,8 @@ Specifies whether to automatically delete the files associated with SQL LocalDB 
 
 Enabling this setting will cause the assembly to delete all files stored in ```%LOCALAPPDATA%\Microsoft\Microsoft SQL Server Local DB\Instances``` that are associated with the SQL LocalDB instance being deleted.
 
+The setting controls the default value of the ```System.Data.SqlLocalDb.SqlLocalDbApi.AutomaticallyDeleteInstanceFiles``` property.
+
 ### overrideVersion
 
 Type: ```string```
@@ -64,6 +66,8 @@ Supported values are:
 - ```StopInstanceOptions.KillProcess``` (maps to the ```LOCALDB_SHUTDOWN_KILL_PROCESS``` flag in the native API).
 - ```StopInstanceOptions.NoWait``` (maps to the ```LOCALDB_SHUTDOWN_WITH_NOWAIT ``` flag in the native API).
 
+The setting controls the default value of the ```System.Data.SqlLocalDb.SqlLocalDbApi.StopOptions``` property.
+
 ### stopTimeout
 
 Type: ```System.TimeSpan```
@@ -71,6 +75,8 @@ Type: ```System.TimeSpan```
 Default: ```00:01:00``` (1 minute)
 
 The default [timeout](http://msdn.microsoft.com/en-us/library/hh215035.aspx) used to wait for SQL LocalDB instances to stop. Whilst this setting is a [TimeSpan](http://msdn.microsoft.com/en-us/library/system.timespan.aspx), the resolution of the value is only used to a granularity of seconds.
+
+The setting controls the default value of the ```System.Data.SqlLocalDb.SqlLocalDbApi.StopTimeout``` property.
 
 ## Legacy Application Settings
 
