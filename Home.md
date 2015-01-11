@@ -12,9 +12,11 @@ For example, the primary motivation for this assembly to be created in the first
 
 The assembly exposes all of the features of the [SQL Server Express LocalDB Instance API](http://msdn.microsoft.com/en-us/library/hh234692.aspx) as well as other convenience methods to provide a more object-oriented API that that of the native API. Other functionality is included to make it easy to connect to instances and use them, such as for manipulating connection strings.
 
-## Requirements
+## Runtime Requirements
 
-The assembly targets .NET 2.0, so is supported for use in projects targeting .NET 2.0 and later. Both the 2012 and 2014 versions of Microsoft SQL Server LocalDB are supported by the assembly.
+The assembly targets .NET 2.0, so is supported for use in projects targeting .NET 2.0 and later. Therefore the .NET 2.0 Runtime is required to be installed on the local computer.
+
+Both the 2012 and 2014 versions of Microsoft SQL Server LocalDB are supported by the assembly. At least one of these must be installed on the local computer to use the functionality of the assembly. If both versions are installed, then unless overridden by configuration, the latest version of the native API's DLL is always loaded.
 
 ## Configuration
 
