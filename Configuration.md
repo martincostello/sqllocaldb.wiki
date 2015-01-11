@@ -32,6 +32,7 @@ The configuration attributes of the custom ```system.data.sqlLocalDb``` configur
 ### automaticallyDeleteInstanceFiles
 
 Type: ```bool```
+
 Default: ```false```
 
 Specifies whether to automatically delete the files associated with SQL LocalDB instances when they are deleted. The default behavior is to leave these files on disk as this is the default behavior of the SQL LocalDB Instance API.
@@ -41,6 +42,7 @@ Enabling this setting will cause the assembly to delete all files stored in ```%
 ### overrideVersion
 
 Type: ```string```
+
 Default: ```""```
 
 The override version string of the native SQL LocalDB API to load, if any. The default behavior is to always load the latest version of the SQL Server LocalDB API installed on the local computer.
@@ -50,6 +52,7 @@ As the SQL LocalDB Instance API native DLL is loaded into the process' memory wh
 ### stopOptions
 
 Type: ```System.Data.SqlLocalDb.StopInstanceOptions```
+
 Default: ```StopInstanceOptions.None```
 
 The [options](http://msdn.microsoft.com/en-us/library/hh215035.aspx) to use when stopping instances of SQL LocalDB.
@@ -64,6 +67,7 @@ Supported values are:
 ### stopTimeout
 
 Type: ```System.TimeSpan```
+
 Default: ```00:01:00``` (1 minute)
 
 The default [timeout](http://msdn.microsoft.com/en-us/library/hh215035.aspx) used to wait for SQL LocalDB instances to stop. Whilst this setting is a [TimeSpan](http://msdn.microsoft.com/en-us/library/system.timespan.aspx), the resolution of the value is only used to a granularity of seconds.
