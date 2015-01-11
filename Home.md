@@ -26,4 +26,4 @@ Since [v1.11.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.1
 
 From [v1.13.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.13.0.0) it is possible to configure this behavior for the entire consuming application using the ```<system.data.sqlLocalDb>``` configuration section. This is the recommended way to setup the assembly for such a usage scenario.
 
-For further details about configuration settings see [here](https://github.com/martincostello/sqllocaldb/wiki).
+For further details about configuration settings see [here](https://github.com/martincostello/sqllocaldb/wiki/Configuration).
