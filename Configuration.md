@@ -6,6 +6,8 @@ This wiki page documents the configuration settings available for the ```System.
 
 As well as a custom configuration section that can be included in the application configuration file, two legacy ```appSettings``` values that existed in versions of the assembly prior to [v1.13.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.13.0.0) are still supported for backwards compatibility.
 
+*Note*: New settings are documented as they are added, so may not be available in the current released version. Where this is the case, it is noted in the relevant section.
+
 ## Default Configuration
 
 An example of an application configuration file containing the custom configuration section with all the values configured to their default values is shown below.
@@ -18,6 +20,7 @@ An example of an application configuration file containing the custom configurat
   </configSections>
   <system.data.sqlLocalDb
     automaticallyDeleteInstanceFiles="false"
+    language=""
     overrideVersion=""
     stopOptions="None"
     stopTimeout="00:01:00"
@@ -40,6 +43,29 @@ Specifies whether to automatically delete the files associated with SQL LocalDB 
 Enabling this setting will cause the assembly to delete all files stored in ```%LOCALAPPDATA%\Microsoft\Microsoft SQL Server Local DB\Instances``` that are associated with the SQL LocalDB instance being deleted.
 
 The setting controls the default value of the ```System.Data.SqlLocalDb.SqlLocalDbApi.AutomaticallyDeleteInstanceFiles``` property.
+
+### language
+
+Type: ```string```
+
+Default: ```""```
+
+A culture name that overrides the default behavior of the SQL LocalDB Instance API, which formats error messages according to the language and locale settings of the locally installed operating system, to instead use the Locale ID (LCID) associated with the specified value. Any value that can be parsed to create a .NET ```CultureInfo``` instance is supported, but standard culture codes are recommended (e.g. ```en-US```, ```fr-FR``` etc.).
+
+*Available from v1.14.0*
+
+### loggerType
+
+Type: ```Type```
+
+Default: ```null```
+
+The type of the implementation of ```System.Data.SqlLocalDb.ILogger``` to use for logging by the assembly. The type specified must meet the following criteria:
+
+  1. Must implement the ```System.Data.SqlLocalDb.ILogger``` interface;
+  2. Must have a parameter-less default constructor. The constructor can be ```internal```.
+
+*Available from v1.14.0*
 
 ### overrideVersion
 
