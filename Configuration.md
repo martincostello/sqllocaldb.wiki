@@ -66,7 +66,7 @@ The type of the implementation of [System.Data.SqlLocalDb.ILogger](https://githu
   1. Must implement the ```System.Data.SqlLocalDb.ILogger``` interface;
   2. Must have a parameter-less default constructor. The constructor can be ```internal```.
 
-There is an example implementation of an ```ILogger``` implementation that uses [log4net](http://logging.apache.org/log4net/) in the [TestApp](https://github.com/martincostello/sqllocaldb/blob/master/src/TestApp/Log4NetLogger.cs) project.
+There is an example implementation of an ```ILogger``` that uses [log4net](http://logging.apache.org/log4net/) in the [TestApp](https://github.com/martincostello/sqllocaldb/blob/master/src/TestApp/Log4NetLogger.cs) project.
 
 *Available from v1.14.0*
 
