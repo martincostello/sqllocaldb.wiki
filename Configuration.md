@@ -61,7 +61,7 @@ Type: ```Type```
 
 Default: ```null```
 
-The type of the implementation of ```System.Data.SqlLocalDb.ILogger``` to use for logging by the assembly. The type specified must meet the following criteria:
+The type of the implementation of [System.Data.SqlLocalDb.ILogger](https://github.com/martincostello/sqllocaldb/blob/master/src/SqlLocalDb/ILogger.cs) to use for logging by the assembly. The type specified must meet the following criteria:
 
   1. Must implement the ```System.Data.SqlLocalDb.ILogger``` interface;
   2. Must have a parameter-less default constructor. The constructor can be ```internal```.
