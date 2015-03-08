@@ -21,6 +21,7 @@ An example of an application configuration file containing the custom configurat
   <system.data.sqlLocalDb
     automaticallyDeleteInstanceFiles="false"
     language=""
+    loggerType=""
     overrideVersion=""
     stopOptions="None"
     stopTimeout="00:01:00"
