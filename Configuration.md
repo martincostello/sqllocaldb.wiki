@@ -53,7 +53,7 @@ Default: ```""```
 
 A culture name that overrides the default behavior of the SQL LocalDB Instance API, which formats error messages according to the language and locale settings of the locally installed operating system, to instead use the Locale ID (LCID) associated with the specified value. Any value that can be parsed to create a .NET ```CultureInfo``` instance is supported, but standard culture codes are recommended (e.g. ```en-US```, ```fr-FR``` etc.).
 
-*Available from v1.14.0*
+*Added in v1.14.0*
 
 ### loggerType
 
@@ -68,7 +68,7 @@ The type of the implementation of [System.Data.SqlLocalDb.ILogger](https://githu
 
 There is an example implementation of an ```ILogger``` that uses [log4net](http://logging.apache.org/log4net/) in the [TestApp](https://github.com/martincostello/sqllocaldb/blob/master/src/TestApp/Log4NetLogger.cs) project.
 
-*Available from v1.14.0*
+*Added in v1.14.0*
 
 ### overrideVersion
 
