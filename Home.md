@@ -26,7 +26,7 @@ The default behavior of SQL LocalDB, however, is to keep the files on-disk (such
 
 Since [v1.11.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.11.0.0) it has been possible to change this behavior programmatically via the public API surface.
 
-From [v1.13.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.13.0.0) it is possible to configure this behavior for the entire consuming application using the ```<system.data.sqlLocalDb>``` configuration section. This is the recommended way to setup the assembly for such a usage scenario.
+From [v1.13.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.13.0.0) it is possible to configure this behavior for the entire consuming application using the ```<system.data.sqlLocalDb>``` configuration section. This is the recommended way to set up the assembly for such a usage scenario.
 
 Similarly, stopping instances of SQL LocalDB takes a few seconds with the default settings which retain the default behavior of the native SQL LocalDB Instance API. If you are frequently stopping instances, for example in a continuous integration test scenario, you may wish to change the stop timeout and options to improve performance.  An example configuration that improves performance for such a scenario is shown below:
 
