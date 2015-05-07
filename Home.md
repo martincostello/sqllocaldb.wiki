@@ -55,7 +55,7 @@ The assembly contains richer functionality for more fine-grained control over SQ
 If the instance is throw-away and you don't need to use it outside the immediate scope, then you can simplify it even further like so:
 
 ```
-using (TemporarySqlLocalDbInstance instance = TemporarySqlLocalDbInstance.Create())
+using (var instance = TemporarySqlLocalDbInstance.Create())
 {
     using (SqlConnection connection = instance.CreateConnection())
     {
