@@ -18,6 +18,58 @@ The assembly targets .NET 3.5 Service Pack 1 (SP1), so is supported for use in p
 
 Both the 2012 and 2014 versions of Microsoft SQL Server LocalDB are supported by the assembly. At least one of these must be installed on the local computer to use the functionality of the assembly. If both versions are installed, then unless overridden by configuration, the latest version of the native API's DLL is always loaded. Once loaded by the process, it is not possible to unload the native API to change the SQL LocalDB Instance API version in use.
 
+## Examples
+
+### The Basics
+
+First install the [NuGet package](https://www.nuget.org/packages/System.Data.SqlLocalDb/) into your project from the NuGet Package Manager:
+
+```Install-Package System.Data.SqlLocalDb```
+
+Then bring the assembly's namespace into scope in your code file:
+
+```using System.Data.SqlLocalDb```
+
+Now let's add a few lines of code to create a scope that we can use to create a named instance of SQL LocalDB and start it up ready for us to connect to and use:
+
+```
+ISqlLocalDbProvider provider = new SqlLocalDbProvider();
+ISqlLocalDbInstance instance = provider.GetOrCreateInstance("MyInstance");
+
+instance.Start();
+
+using (SqlConnection connection = instance.CreateConnection())
+{
+    connection.Open();
+
+    // Use the connection...
+}
+
+instance.Stop();
+```
+
+That's all there is to it!
+
+The assembly contains richer functionality for more fine-grained control over SQL LocalDB, but the above is all you need to create and start an instance and obtain a ```SqlConnection``` instance pointing to it.
+
+If the instance is throw-away and you don't need to use it outside the immediate scope, then you can simplify it even further like so:
+
+```
+using (TemporarySqlLocalDbInstance instance = TemporarySqlLocalDbInstance.Create())
+{
+    using (SqlConnection connection = instance.CreateConnection())
+    {
+        connection.Open();
+
+        // Use the connection...
+    }
+}
+```
+
+### Further Examples
+
+More detailed examples of how to use the assembly can be found [here](https://github.com/martincostello/sqllocaldb/wiki/Examples).
+
 ## Configuration
 
 In the majority of cases, no additional configuration is required to use the assembly to manage SQL LocalDB instances.
