@@ -10,7 +10,7 @@ For example, the primary motivation for this assembly to be created in the first
 
 ## Features
 
-The assembly exposes all of the features of the [SQL Server Express LocalDB Instance API](http://msdn.microsoft.com/en-us/library/hh234692.aspx) as well as other convenience methods to provide a more object-oriented API that that of the native API. Other functionality is included to make it easy to connect to instances and use them, such as for manipulating connection strings.
+The assembly exposes all of the features of the [SQL Server Express LocalDB Instance API](http://msdn.microsoft.com/en-us/library/hh234692.aspx) as well as other convenience methods to provide a more object-oriented API than that of the native API. Other functionality is included to make it easy to connect to instances and use them, such as for manipulating connection strings.
 
 ## Runtime Requirements
 
