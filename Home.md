@@ -16,7 +16,7 @@ The assembly exposes all of the features of the [SQL Server Express LocalDB Inst
 
 The assembly targets .NET 3.5 Service Pack 1 (SP1), so is supported for use in projects targeting .NET 3.5 SP1 and later. Therefore the .NET 2.0 Runtime with .NET Framework 3.5 SP1 is required to be installed on the local computer. Using the assembly with an earlier version of the .NET Framework may cause ```MissingMethodException``` to be thrown at runtime due to the use of functionality in .NET 3.5 SP1 being used internally, such as a number of security annotation attributes.
 
-Both the 2012 and 2014 versions of Microsoft SQL Server LocalDB are supported by the assembly. At least one of these must be installed on the local computer to use the functionality of the assembly. If both versions are installed, then unless overridden by configuration, the latest version of the native API's DLL is always loaded.
+Both the 2012 and 2014 versions of Microsoft SQL Server LocalDB are supported by the assembly. At least one of these must be installed on the local computer to use the functionality of the assembly. If both versions are installed, then unless overridden by configuration, the latest version of the native API's DLL is always loaded. Once loaded by the process, it is not possible to unload the native API to change the SQL LocalDB Instance API version in use.
 
 ## Configuration
 
