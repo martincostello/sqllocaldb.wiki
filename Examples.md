@@ -68,6 +68,6 @@ public void MyDataAccessWidget_Adds_Users_To_Sql_Database()
 
 There are two projects included in the solution which can be run and debugged out-of-the-box by cloning the repository.
 
-An example of using most of its functionality of the assembly can be found in the ```System.Data.SqlLocalDb.TestApp``` project. 
+An example of using most of its functionality of the assembly can be found in the ```System.Data.SqlLocalDb.TestApp``` project of the ```SqlLocalDb.sln``` solution. 
 
-An example of using the API with [EntityFramework 6](http://entityframework.codeplex.com/) can be found in the source ```System.Data.SqlLocalDb.EFSample``` project.
+An example of using the API to test an ASP.NET MVC application using SQL Server with MSTest can be found in the ```BlogSample.sln``` solution.
