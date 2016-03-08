@@ -12,7 +12,7 @@ As well as a custom configuration section that can be included in the applicatio
 
 An example of an application configuration file containing the custom configuration section with all the values configured to their default values is shown below.
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <configSections>
@@ -31,7 +31,7 @@ An example of an application configuration file containing the custom configurat
 
 ## system.data.sqlLocalDb Configuration Section
 
-The configuration attributes of the custom ```system.data.sqlLocalDb``` configuration section are documented below. If the custom configuration section is not defined or present in the application configuration file, the default values documented below (and shown in the configuration file example above) are used. 
+The configuration attributes of the custom ```system.data.sqlLocalDb``` configuration section are documented below. If the custom configuration section is not defined or present in the application configuration file, the default values documented below (and shown in the configuration file example above) are used.
 
 ### automaticallyDeleteInstanceFiles
 
