@@ -24,15 +24,19 @@ Both the 2012 and 2014 versions of Microsoft SQL Server LocalDB are supported by
 
 First install the [NuGet package](https://www.nuget.org/packages/System.Data.SqlLocalDb/) into your project from the NuGet Package Manager:
 
-```Install-Package System.Data.SqlLocalDb```
+```batchfile
+Install-Package System.Data.SqlLocalDb
+```
 
 Then bring the assembly's namespace into scope in your code file:
 
-```using System.Data.SqlLocalDb```
+```csharp
+using System.Data.SqlLocalDb
+```
 
 Now let's add a few lines of code to create a scope that we can use to create a named instance of SQL LocalDB and start it up ready for us to connect to and use:
 
-```
+```csharp
 ISqlLocalDbProvider provider = new SqlLocalDbProvider();
 ISqlLocalDbInstance instance = provider.GetOrCreateInstance("MyInstance");
 
@@ -54,7 +58,7 @@ The assembly contains richer functionality for more fine-grained control over SQ
 
 If the instance is throw-away and you don't need to use it outside the immediate scope, then you can simplify it even further like so:
 
-```
+```csharp
 using (var instance = TemporarySqlLocalDbInstance.Create())
 {
     using (SqlConnection connection = instance.CreateConnection())
@@ -82,7 +86,7 @@ From [v1.13.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.13
 
 Similarly, stopping instances of SQL LocalDB takes a few seconds with the default settings which retain the default behavior of the native SQL LocalDB Instance API. If you are frequently stopping instances, for example in a continuous integration test scenario, you may wish to change the stop timeout and options to improve performance.  An example configuration that improves performance for such a scenario is shown below:
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <configSections>
