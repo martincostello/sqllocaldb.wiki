@@ -2,98 +2,150 @@
 
 ## Introduction
 
-The ```System.Data.SqlLocalDb``` assembly provides a managed .NET API for calling the native C/C++ API of [Microsoft SQL Server LocalDB](http://msdn.microsoft.com/en-us/library/hh510202.aspx).
+The `MartinCostello.SqlLocalDb` library provides a managed .NET API for calling
+the native C/C++ API of [Microsoft SQL Server LocalDB](https://docs.microsoft.com/en-us/sql/relational-databases/express-localdb-instance-apis/sql-server-express-localdb-reference-instance-apis?view=sql-server-2017 "SQL Server Express LocalDB Reference - Instance APIs").
 
-This makes it easy for .NET projects to use SQL LocalDB to more easily perform lightweight operations with SQL Server where access to a full installation of Microsoft SQL Server (Express) is either unavailable or undesirable.
+This makes it easy for .NET projects to use SQL Server LocalDB to more easily
+perform lightweight operations with SQL Server where access to a full
+installation of Microsoft SQL Server (Express) is either unavailable or
+undesirable.
 
-For example, the primary motivation for this assembly to be created in the first place was to allow for use of SQL LocalDB instances to test .NET code for SQL Server-based data access in continuous integration test scenarios where I wanted to remove the overhead of maintaining an SQL Server instance on which to run such tests.
+For example, the primary motivation for this assembly to be created in the first
+place was to allow for use of SQL Server LocalDB instances to test .NET code for
+SQL Server-based data access in continuous integration test scenarios where I
+wanted to remove the overhead of maintaining an SQL Server instance on which to
+run such tests.
 
 ## Features
 
-The assembly exposes all of the features of the [SQL Server Express LocalDB Instance API](http://msdn.microsoft.com/en-us/library/hh234692.aspx) as well as other convenience methods to provide a more object-oriented API than that of the native API. Other functionality is included to make it easy to connect to instances and use them, such as for manipulating connection strings.
+The assembly exposes all of the features of the [SQL Server Express LocalDB Instance API](https://docs.microsoft.com/en-us/sql/relational-databases/express-localdb-instance-apis/sql-server-express-localdb-reference-instance-apis?view=sql-server-2017 "SQL Server Express LocalDB Reference - Instance APIs")
+as well as other convenience methods to provide a more object-oriented API than
+that of the native API. Other functionality is included to make it easy to
+connect to and manage instances.
 
 ## Runtime Requirements
 
-The assembly targets .NET 4.0 from version 1.15, so is supported for use in projects targeting .NET 4.0 and later. .NET Framework 3.5 SP1 is supported in version 1.14 and earlier.
+The library targets .NET Standard 2.0, so can be referenced from any .NET
+application that supports .NET Standard 2.0, such as .NET Core 2.0 and later and
+.NET Framework 4.6.1 and later.
 
-The 2012, 2014 and 2016 versions of Microsoft SQL Server LocalDB are supported by the assembly. At least one of these must be installed on the local computer to use the functionality of the assembly. If both versions are installed, then unless overridden by configuration, the latest version of the native API's DLL is always loaded. Once loaded by the process, it is not possible to unload the native API to change the SQL LocalDB Instance API version in use.
+Versions of Microsoft SQL Server LocalDB from 2012 are supported by the library.
+
+At least one version must be installed on the computer running an application
+using the library to be able use the functionality.
+
+If multiple versions are installed then, unless overridden by configuration, the
+latest version of the native API's DLL is always loaded.
 
 ## Examples
 
 ### The Basics
 
-First install the [NuGet package](https://www.nuget.org/packages/System.Data.SqlLocalDb/) into your project from the NuGet Package Manager:
+First install the [NuGet package](https://www.nuget.org/packages/MartinCostello.SqlLocalDb/ "MartinCostello.SqlLocalDb on NuGet.org") into your
+project:
 
-```batchfile
-Install-Package System.Data.SqlLocalDb
+#### Project File
+
+```xml
+<PackageReference Include="MartinCostello.SqlLocalDb" Version="2.0.0" />
+```
+
+#### .NET Core SDK
+
+```sh
+dotnet add package MartinCostello.SqlLocalDb
+```
+
+#### Visual Studio NuGet Package Manager
+
+```ps
+Install-Package MartinCostello.SqlLocalDb
 ```
 
 Then bring the assembly's namespace into scope in your code file:
 
 ```csharp
-using System.Data.SqlLocalDb
+using MartinCostello.SqlLocalDb;
 ```
 
-Now let's add a few lines of code to create a scope that we can use to create a named instance of SQL LocalDB and start it up ready for us to connect to and use:
+Now let's add a few lines of code to create a scope that we can use to create a
+named instance of SQL Server LocalDB and start it up ready for us to connect to
+and use:
 
 ```csharp
-ISqlLocalDbProvider provider = new SqlLocalDbProvider();
-ISqlLocalDbInstance instance = provider.GetOrCreateInstance("MyInstance");
-
-instance.Start();
-
-using (SqlConnection connection = instance.CreateConnection())
+using (var localDB = new SqlLocalDbApi())
 {
-    connection.Open();
+    ISqlLocalDbInstanceInfo instance = localDB.GetOrCreateInstance("MyInstance");
+    ISqlLocalDbInstanceManager manager = instance.Manage();
 
-    // Use the connection...
-}
+    if (!instance.IsRunning)
+    {
+        manager.Start();
+    }
 
-instance.Stop();
-```
-
-That's all there is to it!
-
-The assembly contains richer functionality for more fine-grained control over SQL LocalDB, but the above is all you need to create and start an instance and obtain a ```SqlConnection``` instance pointing to it.
-
-If the instance is throw-away and you don't need to use it outside the immediate scope, then you can simplify it even further like so:
-
-```csharp
-using (var instance = TemporarySqlLocalDbInstance.Create())
-{
     using (SqlConnection connection = instance.CreateConnection())
     {
         connection.Open();
 
-        // Use the connection...
+        // Use the SQL connection...
+    }
+
+    manager.Stop();
+}
+```
+
+That's all there is to it!
+
+The library contains richer functionality for more fine-grained control over SQL
+Server LocalDB, but the above is all you need to create and start an instance
+and obtain a ```SqlConnection``` instance pointing to it.
+
+If the instance is throw-away and you don't need to use it outside the immediate
+scope, then you can simplify it even further like so:
+
+```csharp
+using (var localDB = new SqlLocalDbApi())
+{
+    using (TemporarySqlLocalDbInstance instance = localDB.CreateTemporaryInstance(deleteFiles: true))
+    {
+        using (var connection = new SqlConnection(instance.ConnectionString))
+        {
+            connection.Open();
+
+            // Use the SQL connection...
+        }
     }
 }
 ```
 
 ### Further Examples
 
-More detailed examples of how to use the assembly can be found [here](https://github.com/martincostello/sqllocaldb/wiki/Examples).
+More detailed examples of how to use the library can be found [here](https://github.com/martincostello/sqllocaldb/wiki/Examples "MartinCostello.SqlLocalDb Code Examples").
 
 ## Configuration
 
-In the majority of cases, no additional configuration is required to use the assembly to manage SQL LocalDB instances.
+In the majority of cases, no additional configuration is required to use the
+library to manage SQL Server LocalDB instances.
 
-The default behavior of SQL LocalDB, however, is to keep the files on-disk (such as logs) that are generated by SQL LocalDB instances during the existence. In a continuous integration usage scenario, where instances are frequently created and deleted, this may create large number of redundant files on the local file system that use up large amounts of disk space.
+The default behaviour of SQL Server LocalDB, however, is to keep the files
+on-disk (such as logs) that are generated by SQL Server LocalDB instances during
+their existence. In a continuous integration usage scenario, where instances are frequently created and deleted, this may create large number of redundant files
+on the local file system that use up large amounts of disk space.
 
-Since [v1.11.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.11.0.0) it has been possible to change this behavior programmatically via the public API surface.
+Similarly, stopping instances of SQL Server LocalDB takes a few seconds with the
+default settings which retain the default behaviour of the native SQL Server
+LocalDB Instance API. If you are frequently stopping instances, for example in a continuous integration test scenario, you may wish to change the stop timeout
+and options to improve performance.  An example configuration that improves
+performance for such a scenario is shown below:
 
-From [v1.13.0.0](https://github.com/martincostello/sqllocaldb/releases/tag/v1.13.0.0) it is possible to configure this behavior for the entire consuming application using the ```<system.data.sqlLocalDb>``` configuration section. This is the recommended way to set up the assembly for such a usage scenario.
+```cs
+var options = new SqlLocalDbOptions()
+{
+    StopOptions = StopInstanceOptions.NoWait,
+    StopTimeout = TimeSpan.FromSeconds(10),
+};
 
-Similarly, stopping instances of SQL LocalDB takes a few seconds with the default settings which retain the default behavior of the native SQL LocalDB Instance API. If you are frequently stopping instances, for example in a continuous integration test scenario, you may wish to change the stop timeout and options to improve performance.  An example configuration that improves performance for such a scenario is shown below:
-
-```xml
-<?xml version="1.0" encoding="utf-8" ?>
-<configuration>
-  <configSections>
-    <section name="system.data.sqlLocalDb" type="System.Data.SqlLocalDb.Configuration.SqlLocalDbConfigurationSection, System.Data.SqlLocalDb" />
-  </configSections>
-  <system.data.sqlLocalDb stopOptions="NoWait" stopTimeout="00:00:10" />
-</configuration>
+var localDB = new SqlLocalDbApi(options);
 ```
 
-For further details about configuration settings see [here](https://github.com/martincostello/sqllocaldb/wiki/Configuration).
+For further details about configuration settings see [here](https://github.com/martincostello/sqllocaldb/wiki/Configuration "MartinCostello.SqlLocalDb Configuration Options").
