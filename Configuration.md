@@ -2,7 +2,8 @@
 
 ## Introduction
 
-This wiki page documents the configuration options available for `MartinCostello.SqlLocalDb`.
+This wiki page documents the configuration options available for
+`MartinCostello.SqlLocalDb`.
 
 _Note_: New settings are documented as they are added, so may not be available
 in the current released version. Where this is the case, it is noted.
@@ -41,8 +42,8 @@ after the instance itself is deleted using the SQL Server LocalDB Instance API.
 Instance file deletion is performed on a _best attempt_ basis - any files that
 are locked or otherwise unable to be deleted are left on disk as-is.
 
-Enabling this option will cause the library to delete all files stored in `%LOCALAPPDATA%\Microsoft\Microsoft SQL Server Local DB\Instances` that are
-associated with a SQL Server LocalDB instance being deleted.
+Enabling this option will cause the library to delete all files stored in `%LOCALAPPDATA%\Microsoft\Microsoft SQL Server Local DB\Instances`
+that are associated with a SQL Server LocalDB instance being deleted.
 
 ### Language
 
