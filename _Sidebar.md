@@ -1,1 +1,1 @@
-[![NuGet](https://buildstats.info/nuget/System.Data.SqlLocalDb?includePreReleases=true)](http://www.nuget.org/packages/System.Data.SqlLocalDb)
+[![NuGet](https://buildstats.info/nuget/MartinCostello.SqlLocalDb?includePreReleases=true)](http://www.nuget.org/packages/MartinCostello.SqlLocalDb)
