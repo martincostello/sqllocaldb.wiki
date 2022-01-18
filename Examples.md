@@ -24,10 +24,9 @@ of.
 ```csharp
 ISqlLocalDbInstanceInfo instance = ...
 
-using (TemporarySqlLocalDbInstance instance = localDB.CreateTemporaryInstance())
-{
-    // Use the instance...
-}
+using TemporarySqlLocalDbInstance instance = localDB.CreateTemporaryInstance();
+
+// Use the instance...
 ```
 
 ## Connect to an Instance
@@ -38,10 +37,9 @@ connect to an instance.
 ```csharp
 ISqlLocalDbInstanceInfo instance = ...
 
-using (SqlConnection connection = instance.CreateConnection())
-{
-    // Use the connection...
-}
+using SqlConnection connection = instance.CreateConnection();
+
+// Use the connection...
 ```
 
 ## Start and Stop an Instance
@@ -59,10 +57,9 @@ if (!instance.IsRunning)
     manager.Start();
 }
 
-using (var connection = new SqlConnection(instance.GetConnectionString()))
-{
-    // Use the connection...
-}
+using var connection = new SqlConnection(instance.GetConnectionString());
+
+// Use the connection...
 
 manager.Stop();
 ```
@@ -80,20 +77,17 @@ public static async Task MyDataAccessWidget_Adds_Users_To_Sql_Database()
     // Arrange
     string userName = "john.smith";
 
-    using (var localDB = new SqlLocalDbApi())
-    {
-        using (var instance = localDB.CreateTemporaryInstance())
-        {
-            var target = new MyDataAccessWidget(instance.ConnectionString);
+    using var localDB = new SqlLocalDbApi();
+    using var instance = localDB.CreateTemporaryInstance();
 
-            // Act
-            await target.AddUserAsync(userName);
+    var target = new MyDataAccessWidget(instance.ConnectionString);
 
-            // Assert
-            bool actual = await target.UserExistsAsync(userName);
-            Assert.True(wasUserAdded);
-        }
-    }
+    // Act
+    await target.AddUserAsync(userName);
+
+    // Assert
+    bool actual = await target.UserExistsAsync(userName);
+    Assert.True(wasUserAdded);
 }
 ```
 
@@ -103,8 +97,8 @@ There are two projects included in the solution which can be run and debugged
 out-of-the-box by cloning the repository.
 
 An example using most of the library&apos;s functionality can be found in the
-`MartinCostello.SqlLocalDb.TestApp` project of the ```SqlLocalDb.sln``` solution.
+`MartinCostello.SqlLocalDb.TestApp` project of the `SqlLocalDb.sln` solution.
 
 An example of using the API store data for an ASP.NET Core MVC application using
 SQL Server LocalDB for data storage can be found in the
-[samples](https://github.com/martincostello/sqllocaldb/tree/master/samples "Samples").
+[samples](https://github.com/martincostello/sqllocaldb/tree/main/samples "Samples").
