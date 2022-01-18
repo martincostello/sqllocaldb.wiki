@@ -20,73 +20,66 @@ namespace and type names, as well as equivalents for certain tasks.
 ### Check SQL Server LocalDB is installed
 
 ```csharp
-using (var localDB = new SqlLocalDbApi())
+using var localDB = new SqlLocalDbApi();
+
+if (!localDB.IsLocalDBInstalled())
 {
-    if (!localDB.IsLocalDBInstalled())
-    {
-        // Do something if SQL Server LocalDB is not installed
-    }
+    // Do something if SQL Server LocalDB is not installed
 }
 ```
 
 ### Get available SQL LocalDB instances
 
 ```csharp
-using (var localDB = new SqlLocalDbApi())
-{
-    var instances = localDB.GetInstances();
+using var localDB = new SqlLocalDbApi();
 
-    foreach (ISqlLocalDbInstanceInfo instanceInfo in instances)
-    {
-        // Do something with the instances
-    }
+var instances = localDB.GetInstances();
+
+foreach (ISqlLocalDbInstanceInfo instanceInfo in instances)
+{
+    // Do something with the instances
 }
 ```
 
 ### Check whether an SQL LocalDB instance exists
 
 ```csharp
-using (var localDB = new SqlLocalDbApi())
+using var localDB = new SqlLocalDbApi();
+
+if (localDB.InstanceExists("MyInstance"))
 {
-    if (localDB.InstanceExists("MyInstance"))
-    {
-        // Do something if the instance exists
-    }
+    // Do something if the instance exists
 }
 ```
 
 ### Create a new SQL LocalDB instance
 
 ```csharp
-using (var localDB = new SqlLocalDbApi())
-{
-    ISqlLocalDbInstanceInfo instance = localDB.CreateInstance("MyInstance");
-    // ...
-}
+using var localDB = new SqlLocalDbApi();
+
+ISqlLocalDbInstanceInfo instance = localDB.CreateInstance("MyInstance");
+// Do something with the instance
 ```
 
 ### Execute a SQL query against an instance
 
 ```csharp
-using (var localDB = new SqlLocalDbApi())
+using var localDB = new SqlLocalDbApi();
+
+var instance = localDB.GetInstanceInfo("MyInstance");
+
+var manager = new SqlLocalDbInstanceManager(instance, localDB);
+manager.Start();
+
+using SqlConnection connection = manager.CreateConnection();
+await connection.OpenAsync();
+
+try
 {
-    var instance = localDB.GetInstanceInfo("MyInstance");
-
-    var manager = new SqlLocalDbInstanceManager(instance, localDB);
-    manager.Start();
-
-    using (SqlConnection connection = manager.CreateConnection())
-    {
-        connection.Open();
-
-        try
-        {
-            // Do something with the SQL connection
-        }
-        finally
-        {
-            connection.Close();
-        }
-    }
+    // Do something with the SQL connection
+}
+finally
+{
+    await connection.CloseAsync();
 }
 ```
