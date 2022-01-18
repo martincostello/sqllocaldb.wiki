@@ -47,7 +47,7 @@ into your project:
 #### Project File
 
 ```xml
-<PackageReference Include="MartinCostello.SqlLocalDb" Version="2.0.0" />
+<PackageReference Include="MartinCostello.SqlLocalDb" Version="3.1.0" />
 ```
 
 #### .NET Core SDK
@@ -73,49 +73,41 @@ named instance of SQL Server LocalDB and start it up ready for us to connect to
 and use:
 
 ```csharp
-using (var localDB = new SqlLocalDbApi())
+using var localDB = new SqlLocalDbApi();
+
+ISqlLocalDbInstanceInfo instance = localDB.GetOrCreateInstance("MyInstance");
+ISqlLocalDbInstanceManager manager = instance.Manage();
+
+if (!instance.IsRunning)
 {
-    ISqlLocalDbInstanceInfo instance = localDB.GetOrCreateInstance("MyInstance");
-    ISqlLocalDbInstanceManager manager = instance.Manage();
-
-    if (!instance.IsRunning)
-    {
-        manager.Start();
-    }
-
-    using (SqlConnection connection = instance.CreateConnection())
-    {
-        connection.Open();
-
-        // Use the SQL connection...
-    }
-
-    manager.Stop();
+    manager.Start();
 }
+
+using SqlConnection connection = instance.CreateConnection();
+await connection.OpenAsync();
+
+// Use the SQL connection...
+
+manager.Stop();
 ```
 
 That's all there is to it!
 
 The library contains richer functionality for more fine-grained control over SQL
 Server LocalDB, but the above is all you need to create and start an instance
-and obtain a ```SqlConnection``` instance pointing to it.
+and obtain a `SqlConnection` instance pointing to it.
 
 If the instance is throw-away and you don't need to use it outside the immediate
 scope, then you can simplify it even further like so:
 
 ```csharp
-using (var localDB = new SqlLocalDbApi())
-{
-    using (TemporarySqlLocalDbInstance instance = localDB.CreateTemporaryInstance(deleteFiles: true))
-    {
-        using (var connection = new SqlConnection(instance.ConnectionString))
-        {
-            connection.Open();
+using var localDB = new SqlLocalDbApi();
+using TemporarySqlLocalDbInstance instance = localDB.CreateTemporaryInstance(deleteFiles: true);
+using var connection = new SqlConnection(instance.ConnectionString);
 
-            // Use the SQL connection...
-        }
-    }
-}
+await connection.OpenAsync();
+
+// Use the SQL connection...
 ```
 
 ### Further Examples
@@ -142,10 +134,10 @@ and options to improve performance.  An example configuration that improves
 performance for such a scenario is shown below:
 
 ```cs
-var options = new SqlLocalDbOptions()
+var options = new SqlLocalDbOptions
 {
     StopOptions = StopInstanceOptions.NoWait,
-    StopTimeout = TimeSpan.FromSeconds(10),
+    StopTimeout = TimeSpan.FromSeconds(10)
 };
 
 var localDB = new SqlLocalDbApi(options);
