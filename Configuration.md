@@ -14,13 +14,13 @@ The default options for `SqlLocalDbOptions` are equivalent to the below code
 snippet.
 
 ```cs
-var options = new SqlLocalDbOptions()
+var options = new SqlLocalDbOptions
 {
     AutomaticallyDeleteInstanceFiles = false,
     Language = null,
     NativeApiOverrideVersion = "",
     StopOptions = StopInstanceOptions.None,
-    StopTimeout = TimeSpan.FromMinutes(1),
+    StopTimeout = TimeSpan.FromMinutes(1)
 };
 ```
 
