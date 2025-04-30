@@ -3,7 +3,7 @@
 ## Introduction
 
 The `MartinCostello.SqlLocalDb` library provides a managed .NET API for calling
-the native C/C++ API of [Microsoft SQL Server LocalDB](https://docs.microsoft.com/en-us/sql/relational-databases/express-localdb-instance-apis/sql-server-express-localdb-reference-instance-apis?view=sql-server-2017 "SQL Server Express LocalDB Reference - Instance APIs").
+the native C/C++ API of [Microsoft SQL Server LocalDB][sqllocaldb].
 
 This makes it easy for .NET projects to use SQL Server LocalDB to more easily
 perform lightweight operations with SQL Server where access to a full
@@ -18,16 +18,15 @@ run such tests.
 
 ## Features
 
-The assembly exposes all of the features of the [SQL Server Express LocalDB Instance API](https://docs.microsoft.com/en-us/sql/relational-databases/express-localdb-instance-apis/sql-server-express-localdb-reference-instance-apis?view=sql-server-2017 "SQL Server Express LocalDB Reference - Instance APIs")
+The package exposes all of the features of the [SQL Server Express LocalDB Instance API][sqllocaldb]
 as well as other convenience methods to provide a more object-oriented API than
 that of the native API. Other functionality is included to make it easy to
 connect to and manage instances.
 
 ## Runtime Requirements
 
-The library targets .NET Standard 2.0, so can be referenced from any .NET
-application that supports .NET Standard 2.0, such as .NET Core 2.0 and later and
-.NET Framework 4.6.1 and later.
+The library targets .NET 8 and .NET Framework 4.6.2, so can be referenced from any
+.NET application that supports .NET 8.0+ or .NET Framework 4.6.2 and later.
 
 Versions of Microsoft SQL Server LocalDB from 2012 are supported by the library.
 
@@ -41,16 +40,15 @@ latest version of the native API's DLL is always loaded.
 
 ### The Basics
 
-First install the [NuGet package](https://www.nuget.org/packages/MartinCostello.SqlLocalDb/ "MartinCostello.SqlLocalDb on NuGet.org")
-into your project:
+First install the [NuGet package][package-download] into your project:
 
 #### Project File
 
 ```xml
-<PackageReference Include="MartinCostello.SqlLocalDb" Version="3.1.0" />
+<PackageReference Include="MartinCostello.SqlLocalDb" Version="4.0.0" />
 ```
 
-#### .NET Core SDK
+#### .NET SDK
 
 ```sh
 dotnet add package MartinCostello.SqlLocalDb
@@ -112,8 +110,7 @@ await connection.OpenAsync();
 
 ### Further Examples
 
-More detailed examples of how to use the library can be found
-[here](https://github.com/martincostello/sqllocaldb/wiki/Examples "MartinCostello.SqlLocalDb Code Examples").
+More detailed examples of how to use the library can be found [here][wiki-examples].
 
 ## Configuration
 
@@ -133,7 +130,7 @@ continuous integration test scenario, you may wish to change the stop timeout
 and options to improve performance.  An example configuration that improves
 performance for such a scenario is shown below:
 
-```cs
+```csharp
 var options = new SqlLocalDbOptions
 {
     StopOptions = StopInstanceOptions.NoWait,
@@ -143,5 +140,8 @@ var options = new SqlLocalDbOptions
 var localDB = new SqlLocalDbApi(options);
 ```
 
-For further details about configuration settings see
-[here](https://github.com/martincostello/sqllocaldb/wiki/Configuration "MartinCostello.SqlLocalDb Configuration Options").
+For further details about configuration settings see [here][configuration].
+
+[configuration]: https://github.com/martincostello/sqllocaldb/wiki/Configuration "MartinCostello.SqlLocalDb Configuration Options"
+[sqllocaldb]: https://learn.microsoft.com/sql/relational-databases/express-localdb-instance-apis/sql-server-express-localdb-reference-instance-apis "SQL Server Express LocalDB Reference - Instance APIs"
+[wiki-examples]: https://github.com/martincostello/sqllocaldb/wiki/Examples "Examples in the SQL LocalDB Wrapper wiki"
